@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Post | MeetNet</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">MeetNet</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="people.html">People</a>
+      <a href="login.html" id="auth-link">Login</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>New Post</h1>
+
+    <div class="composer">
+      <textarea id="post-content" maxlength="500" rows="4" placeholder="What's on your mind?"></textarea>
+
+      <div id="image-preview" class="image-preview" style="display:none">
+        <img id="preview-img" alt="Selected image preview">
+        <button type="button" class="link-btn" id="remove-image">Remove image</button>
+      </div>
+
+      <div class="composer-foot">
+        <div class="composer-tools">
+          <label class="attach-btn" for="post-image">📷 Photo</label>
+          <input type="file" id="post-image" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+          <span id="char-count" class="muted">500</span>
+        </div>
+        <div>
+          <button type="button" class="link-btn" id="cancel-btn">Cancel</button>
+          <button class="btn" id="post-btn">Post</button>
+        </div>
+      </div>
+      <p id="post-error" class="error"></p>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/create-post.js"></script>
+</body>
+</html>

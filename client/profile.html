@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | MeetNet</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">MeetNet</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="people.html">People</a>
+      <a href="login.html" id="auth-link">Login</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="profile-header"><p class="muted">Loading...</p></div>
+
+    <h2 class="section-title">Posts</h2>
+    <p id="message" class="muted"></p>
+    <div id="feed"></div>
+  </main>
+
+  <div id="modal" class="modal" style="display:none">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="modal-title"></strong>
+        <button class="link-btn" id="modal-close">Close</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/posts-ui.js"></script>
+  <script src="js/users-ui.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
