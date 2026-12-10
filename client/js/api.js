@@ -11,6 +11,14 @@ async function api(path, options = {}) {
 
   const res = await fetch(`${API_URL}${path}`, { ...options, headers });
   const data = await res.json().catch(() => ({}));
+  
+  // Expired or invalid token: clear it and send the user to log in
+  if (res.status === 401 && token) {
+    localStorage.removeItem('token');
+    window.location.href = 'login.html';
+    throw new Error('Session expired. Please log in again.');
+  }
+  
   if (!res.ok) throw new Error(data.message || 'Request failed');
   return data;
 }
